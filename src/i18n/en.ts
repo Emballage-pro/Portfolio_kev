@@ -27,7 +27,6 @@ export const en: Dict = {
       title: ['Engineering student, ', 'passionate about cybersecurity.', ''],
       lead: 'Currently a first-year engineering student (third year of higher education) in computer science and networks, I specialize in cybersecurity. My background has given me solid skills in offensive security.',
       paragraphs: [
-        'I also build showcase sites and full-stack web apps.',
         "When I'm not coding, I sharpen my pentesting skills on platforms like Root-Me and TryHackMe, and I work on OSINT tools in Python.",
       ],
       photoAlt: 'Portrait of Kevin Sabert, with Budapest in the background',
@@ -41,7 +40,7 @@ export const en: Dict = {
       focus: [
         { title: 'Cybersecurity', text: 'Passionate about offensive security, vulnerability analysis and system protection.' },
         { title: 'Pentesting', text: 'Regular practice on Root-Me and TryHackMe to sharpen my penetration testing skills.' },
-        { title: 'Development', text: 'Building showcase sites and full-stack web apps.' },
+        { title: 'Development', text: 'Building my own tools in Python and C, such as Deducto and my port scanner.' },
       ],
       pathLabel: 'Path',
       path: [
@@ -60,13 +59,13 @@ export const en: Dict = {
         pentest: { domain: 'Pentesting', title: 'Find and exploit a flaw', text: 'Test an application or a machine, confirm the vulnerability and show how far it leads.', proof: '50+ CTF challenges solved', proofText: 'On Root-Me, TryHackMe, HackTheBox and PicoCTF.' },
         forensic: { domain: 'Forensics & malware', title: 'Make a file talk', text: 'Examine an image, a network capture or a suspicious program without contaminating the rest.', proof: 'Isolated Homelab lab', proofText: 'A separate environment reserved for malware analysis.' },
         systems: { domain: 'Systems', title: 'Set up an infrastructure', text: 'Deploy servers, manage accounts and remote access, monitor the network.', proof: 'Homelab', proofText: 'Virtualized servers, pentest environments and network monitoring.' },
-        dev: { domain: 'Development', title: 'Build the tool or the site', text: 'Write the missing script, or a complete web application with its backend.', proof: '5+ projects completed', proofText: 'Security tools, websites and web apps, and one hackathon.' },
+        dev: { domain: 'Development', title: 'Build my own tools', text: 'Write the missing script or program to automate a search or an analysis.', proof: '5+ projects completed', proofText: 'Including Deducto and the port scanner, plus one hackathon.' },
       },
     },
     contact: {
       eyebrow: 'Contact',
       title: ['Got a project in mind? ', "Let's talk.", ''],
-      lead: "I'm available for internship opportunities, web development projects or any cybersecurity collaboration.",
+      lead: "I'm available for internship opportunities or any cybersecurity collaboration.",
       copy: 'Copy address',
       copied: 'Address copied',
     },

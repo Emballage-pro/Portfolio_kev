@@ -36,7 +36,6 @@ export const fr = {
       title: title('Étudiant ingénieur, ', 'passionné de cybersécurité.'),
       lead: "Actuellement en 1re année d'école d'ingénieur (bac+3) en informatique et réseau, je me spécialise dans la cybersécurité. Mon parcours m'a permis de développer des compétences solides en sécurité offensive.",
       paragraphs: [
-        "Je développe aussi des sites vitrines et des applications web avec backend.",
         "Quand je ne code pas, je perfectionne mes techniques de pentesting sur des plateformes comme Root-Me et TryHackMe, et je travaille sur des outils d'OSINT en Python.",
       ],
       photoAlt: 'Portrait de Kevin Sabert, Budapest en arrière-plan',
@@ -50,7 +49,7 @@ export const fr = {
       focus: items(
         { title: 'Cybersécurité', text: "Passionné par la sécurité offensive, l'analyse de vulnérabilités et la protection des systèmes." },
         { title: 'Pentesting', text: "Pratique régulière sur Root-Me et TryHackMe pour affiner mes compétences en tests d'intrusion." },
-        { title: 'Développement', text: 'Création de sites vitrines et applications web avec backend.' },
+        { title: 'Développement', text: 'Création de mes propres outils en Python et en C, comme Deducto et mon scanneur de ports.' },
       ),
       pathLabel: 'Parcours',
       path: [
@@ -69,13 +68,13 @@ export const fr = {
         pentest: { domain: 'Pentesting', title: 'Trouver et exploiter une faille', text: "Tester une application ou une machine, confirmer la vulnérabilité et montrer jusqu'où elle mène.", proof: '50+ challenges CTF résolus', proofText: 'Sur Root-Me, TryHackMe, HackTheBox et PicoCTF.' },
         forensic: { domain: 'Forensic & malware', title: 'Faire parler un fichier', text: 'Examiner une image, une capture réseau ou un programme suspect sans contaminer le reste.', proof: 'Lab isolé du Homelab', proofText: "Un environnement séparé, réservé à l'analyse de malware." },
         systems: { domain: 'Systèmes', title: 'Monter une infrastructure', text: 'Déployer des serveurs, gérer les comptes et les accès distants, surveiller le réseau.', proof: 'Homelab', proofText: "Serveurs virtualisés, environnements de test d'intrusion et monitoring réseau." },
-        dev: { domain: 'Développement', title: "Développer l'outil ou le site", text: 'Écrire le script qui manque, ou une application web complète avec son backend.', proof: '5+ projets menés à terme', proofText: 'Outils de sécurité, sites et applications web, et un hackathon.' },
+        dev: { domain: 'Développement', title: 'Développer ses propres outils', text: "Écrire le script ou le programme qui manque pour automatiser une recherche ou une analyse.", proof: '5+ projets menés à terme', proofText: 'Dont Deducto et le scanneur de ports, plus un hackathon.' },
       },
     },
     contact: {
       eyebrow: 'Contact',
       title: title('Un projet en tête ? ', 'Discutons-en.'),
-      lead: 'Je suis disponible pour des opportunités de stage, des projets de développement web ou toute collaboration en cybersécurité.',
+      lead: 'Je suis disponible pour des opportunités de stage ou toute collaboration en cybersécurité.',
       copy: "Copier l'adresse",
       copied: 'Adresse copiée',
     },

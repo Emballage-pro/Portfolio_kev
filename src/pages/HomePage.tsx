@@ -72,7 +72,7 @@ const MISSIONS: { id: keyof Dict['home']['skills']['missions']; command: string;
     tools: ['Exiftool', 'Steghide', 'Wireshark'] },
   { id: 'systems', command: 'docker compose up -d', link: href('projects', 'homelab'),
     tools: ['Windows Server', 'Active Directory', 'Docker', 'Proxmox', 'VPN'] },
-  { id: 'dev', command: 'npm run build && git push', link: href('projects'),
+  { id: 'dev', command: 'gcc -Wall scanner.c -o scanner', link: href('projects'),
     tools: ['Python', 'C', 'JavaScript', 'TypeScript', 'Bash/Shell', 'SQL', 'React', 'Next.js', 'Node.js', 'Express', 'Flask', 'FastAPI', 'Git', 'GitHub', 'VS Code'] },
 ];
 /** CV au format PDF, à déposer dans public/ (ex. './cv-kevin-sabert.pdf'). null : le lien n'est pas affiché. */

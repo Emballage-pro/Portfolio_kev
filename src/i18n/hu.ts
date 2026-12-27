@@ -27,7 +27,6 @@ export const hu: Dict = {
       title: ['Mérnökhallgató, ', 'a kiberbiztonság szerelmese.', ''],
       lead: 'Elsőéves mérnökhallgató vagyok (a felsőoktatás 3. éve) informatika és hálózatok szakon, kiberbiztonságra specializálódva. Eddigi utam során szilárd tudást szereztem a támadó biztonság területén.',
       paragraphs: [
-        'Bemutatkozó oldalakat és teljes értékű webalkalmazásokat is fejlesztek.',
         'Amikor nem kódolok, a Root-Me és a TryHackMe platformokon csiszolom a pentest készségeimet, és Python-alapú OSINT eszközökön dolgozom.',
       ],
       photoAlt: 'Kevin Sabert portréja, háttérben Budapest',
@@ -41,7 +40,7 @@ export const hu: Dict = {
       focus: [
         { title: 'Kiberbiztonság', text: 'A támadó biztonság, a sebezhetőség-elemzés és a rendszervédelem szerelmese.' },
         { title: 'Pentesztelés', text: 'Rendszeres gyakorlás a Root-Me és TryHackMe platformokon a behatolás-vizsgálati készségek finomításáért.' },
-        { title: 'Fejlesztés', text: 'Bemutatkozó oldalak és teljes értékű webalkalmazások.' },
+        { title: 'Fejlesztés', text: 'Saját eszközök készítése Pythonban és C-ben, például a Deducto és a port-szkennerem.' },
       ],
       pathLabel: 'Pályám',
       path: [
@@ -60,13 +59,13 @@ export const hu: Dict = {
         pentest: { domain: 'Pentesztelés', title: 'Sebezhetőség feltárása', text: 'Tesztelek egy alkalmazást vagy gépet, igazolom a sebezhetőséget, és megmutatom, meddig vezet.', proof: '50+ megoldott CTF feladat', proofText: 'A Root-Me, TryHackMe, HackTheBox és PicoCTF platformokon.' },
         forensic: { domain: 'Kriminalisztika és malware', title: 'Fájlok vallatása', text: 'Megvizsgálok egy képet, hálózati felvételt vagy gyanús programot anélkül, hogy a többi rendszer veszélybe kerülne.', proof: 'Elkülönített Homelab-labor', proofText: 'Külön környezet, kizárólag malware-elemzéshez.' },
         systems: { domain: 'Rendszerek', title: 'Infrastruktúra kiépítése', text: 'Szervereket telepítek, fiókokat és távoli hozzáféréseket kezelek, figyelem a hálózatot.', proof: 'Homelab', proofText: 'Virtualizált szerverek, pentest környezetek és hálózati monitoring.' },
-        dev: { domain: 'Fejlesztés', title: 'Eszköz vagy weboldal fejlesztése', text: 'Megírom a hiányzó szkriptet, vagy egy teljes webalkalmazást a backenddel együtt.', proof: '5+ befejezett projekt', proofText: 'Biztonsági eszközök, weboldalak és webalkalmazások, valamint egy hackathon.' },
+        dev: { domain: 'Fejlesztés', title: 'Saját eszközök fejlesztése', text: 'Megírom a hiányzó szkriptet vagy programot, amely automatizál egy keresést vagy elemzést.', proof: '5+ befejezett projekt', proofText: 'Köztük a Deducto és a port-szkenner, valamint egy hackathon.' },
       },
     },
     contact: {
       eyebrow: 'Kapcsolat',
       title: ['Van egy ötleted? ', 'Beszéljünk róla.', ''],
-      lead: 'Nyitott vagyok szakmai gyakorlati lehetőségekre, webfejlesztési projektekre és bármilyen kiberbiztonsági együttműködésre.',
+      lead: 'Nyitott vagyok szakmai gyakorlati lehetőségekre és bármilyen kiberbiztonsági együttműködésre.',
       copy: 'Cím másolása',
       copied: 'Cím kimásolva',
     },
