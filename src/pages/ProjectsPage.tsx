@@ -8,7 +8,6 @@ import { useT, type Dict } from '../i18n';
 import deducto from '../assets/projects/deducto.webp';
 import scanner from '../assets/projects/scanner.webp';
 import homelab from '../assets/projects/homelab.webp';
-import websites from '../assets/projects/websites.webp';
 
 type Cat = keyof Dict['projects']['cats'];
 type Project = {
@@ -28,10 +27,9 @@ const PROJECTS: Project[] = [
   { id: 'deducto', code: 'P-01', cat: 'security', lang: 'Python', image: deducto, stack: () => ['Python', 'OSINT', 'API', 'Data Analysis'], repo: 'https://github.com/Emballage-pro/Deducto/tree/main' },
   { id: 'scanner', code: 'P-02', cat: 'network', lang: 'C', image: scanner, stack: (t) => ['C', t.networkTag, 'TCP/IP', 'Sockets'] },
   { id: 'homelab', code: 'P-03', cat: 'network', lang: 'Proxmox', image: homelab, stack: (t) => ['Proxmox', 'Docker', t.virtualizationTag, t.networkTag] },
-  { id: 'websites', code: 'P-04', cat: 'web', lang: 'React', image: websites, stack: () => ['React', 'Node.js', 'MySQL'] },
 ];
 const GITHUB = 'https://github.com/Emballage-pro';
-const FILTERS: ('all' | Cat)[] = ['all', 'security', 'network', 'web'];
+const FILTERS: ('all' | Cat)[] = ['all', 'security', 'network'];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectsPage() {

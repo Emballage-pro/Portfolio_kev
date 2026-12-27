@@ -75,6 +75,8 @@ const MISSIONS: { id: keyof Dict['home']['skills']['missions']; command: string;
   { id: 'dev', command: 'npm run build && git push', link: href('projects'),
     tools: ['Python', 'C', 'JavaScript', 'TypeScript', 'Bash/Shell', 'SQL', 'React', 'Next.js', 'Node.js', 'Express', 'Flask', 'FastAPI', 'Git', 'GitHub', 'VS Code'] },
 ];
+/** CV au format PDF, à déposer dans public/ (ex. './cv-kevin-sabert.pdf'). null : le lien n'est pas affiché. */
+const CV_FILE: string | null = null;
 const EMAIL = 'sbtkevin2b@yahoo.com';
 const LINKS = [
   { label: 'GitHub', handle: 'Emballage-pro', url: 'https://github.com/Emballage-pro' },
@@ -122,13 +124,8 @@ export function HomePage() {
         <nav className="hero-links" aria-label={t.quick}>
           <a href={href('projects')}><span>{t.seeProjects}</span><span className="mono">02 ↗</span></a>
           <a href={href('ctf')}><span>{t.enterCtf}</span><span className="mono">03 ↗</span></a>
+          {CV_FILE && <a href={CV_FILE} target="_blank" rel="noreferrer"><span>{t.cv}</span><span className="mono">PDF ↓</span></a>}
         </nav>
-        <div className="hero-bar">
-          <span className="hide-sm">{t.barLabel}</span>
-          <a href={href('passion')} className="hero-passion"><em>{t.barChess}</em><span className="rule" /><span className="hide-sm">{t.barBoard} </span><span>↗</span></a>
-          <span className="hide-sm">{t.barElo}</span>
-          <a href="#a-propos" className="hero-scroll hide-sm" onClick={(e) => { e.preventDefault(); document.getElementById('a-propos')?.scrollIntoView({ behavior: 'smooth' }); }}>{t.scroll} ↓</a>
-        </div>
       </section>
 
       <section id="a-propos" className="band about" aria-labelledby="about-title">

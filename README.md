@@ -33,4 +33,4 @@ Vercel déploie `main` automatiquement sur www.sbt-kevin.dev. Les autres branche
 
 ## Crédits
 
-Photos des projets Scanneur, Homelab et Sites web : [Unsplash](https://unsplash.com/license). Logos des plateformes : [Simple Icons](https://simpleicons.org) (CC0).
+Photos des projets Scanneur et Homelab : [Unsplash](https://unsplash.com/license). Logos des plateformes : [Simple Icons](https://simpleicons.org) (CC0).

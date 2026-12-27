@@ -42,20 +42,15 @@ h3 { margin: 0; font: 400 28px/1.1 var(--serif); }
 .hero-tag { position: absolute; left: 81.6%; top: 20.6%; margin: 0; font: 400 11px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dust); }
 .hero-intro { position: absolute; left: var(--gutter); top: 168px; width: min(340px, 80vw); }
 .hero-intro p:last-child { margin: 0; font-size: 16px; color: #C7CCD6; }
-.hero-name { position: absolute; left: calc(var(--gutter) - 8px); bottom: 118px; margin: 0; display: flex; flex-direction: column; font: 400 clamp(84px, 14.6vw, 210px)/.82 var(--serif); letter-spacing: -.035em; }
+.hero-name { position: absolute; left: calc(var(--gutter) - 8px); bottom: 56px; margin: 0; display: flex; flex-direction: column; font: 400 clamp(84px, 14.6vw, 210px)/.82 var(--serif); letter-spacing: -.035em; }
 .hero-line { display: block; }
 .hero-line-2 { padding-left: 1.05em; }
-.hero-links { position: absolute; right: var(--gutter); bottom: 150px; width: 300px; display: flex; flex-direction: column; }
+.hero-links { position: absolute; right: var(--gutter); bottom: 64px; width: 300px; display: flex; flex-direction: column; }
 .hero-links a, .link-list a { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); font-size: 18px; transition: color .25s var(--ease), padding .35s var(--ease); }
 .hero-links a:last-child { border-bottom: 1px solid var(--line); }
 .hero-links a .mono, .link-list a .mono { font-size: 12px; color: var(--dust); }
 .hero-links a:hover, .link-list a:hover { color: var(--signal); padding-left: 8px; }
-.hero-bar, .passion-bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--graphite); padding-top: 16px; font: 400 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dust); }
-.hero-passion { display: flex; align-items: center; gap: 14px; color: var(--ivory); }
-.hero-passion em { font: italic 400 22px var(--serif); letter-spacing: 0; text-transform: none; }
-.hero-passion .rule { width: 120px; height: 1px; background: var(--line); transition: width .4s var(--ease), background .4s; }
-.hero-passion:hover .rule { width: 160px; background: var(--signal); }
-.hero-scroll { color: var(--ivory); }
+.passion-bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--graphite); padding-top: 16px; font: 400 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dust); }
 
 /* ===== Home : à propos / contact ===== */
 .about-grid, .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; }
@@ -218,14 +213,9 @@ h3 { margin: 0; font: 400 28px/1.1 var(--serif); }
   .hero { min-height: 680px; }
   .bh { transform-origin: 50% 40%; }
   .hero-intro { top: 96px; }
-  .hero-name { bottom: 232px; }
-  .hero-bar { bottom: 20px; }
-  .hero-passion em { white-space: nowrap; }
-  .hero-passion .rule { flex: 1; }
-  .hero-passion { flex: 1; }
-  .hero-links { left: var(--gutter); right: var(--gutter); width: auto; bottom: 84px; }
+  .hero-name { bottom: 176px; }
+  .hero-links { left: var(--gutter); right: var(--gutter); width: auto; bottom: 28px; }
   .hero-links a { padding: 13px 0; font-size: 16px; }
-  .hero-passion .rule { width: 40px; }
   .about-id { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .chess-facts { grid-template-columns: 1fr; }
   .chess-facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--graphite); }
