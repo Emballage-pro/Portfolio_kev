@@ -33,7 +33,7 @@ html:not([data-route='ctf']) .site-header { background: rgba(5, 6, 10, .94); bor
 .depth-value { color: var(--ivory); min-width: 44px; }
 
 h2 { margin: 0; font: 400 clamp(44px, 6vw, 88px)/.95 var(--serif); letter-spacing: -.025em; }
-h2 em, h1 em { color: #A9B4CC; }
+h2 em, h1 em { color: var(--title-tint); }
 h3 { margin: 0; font: 400 28px/1.1 var(--serif); }
 .lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: #C7CCD6; margin: 0 0 18px; }
 

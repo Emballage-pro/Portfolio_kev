@@ -7,6 +7,7 @@
   --dust: #8A93A6;      /* texte secondaire */
   --dust-2: #A9B0BF;
   --ivory: #E9E6DF;     /* texte principal */
+  --title-tint: #566AA0; /* nom et mots en italique des grands titres */
   --signal: #4C7DFF;    /* interaction */
   --accretion: #FFB867; /* accent unique, réservé au trou noir */
   --serif: 'Instrument Serif', 'Times New Roman', serif;
@@ -59,7 +60,7 @@ button { font: inherit; color: inherit; }
 .has-selection .intro { opacity: 0; pointer-events: none; transform: translateY(8px); }
 .eyebrow { margin: 0 0 14px; font: 400 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dust); }
 .intro h1 { margin: 0; font: 400 clamp(40px, 4.6vw, 60px)/.95 var(--serif); letter-spacing: -.02em; }
-.intro h1 em { color: #A9B4CC; }
+.intro h1 em { color: #A9B4CC; } /* page CTF : reste clair sur la nébuleuse */
 .intro, .orbit-nav { text-shadow: 0 1px 14px rgba(5, 6, 10, .85); }
 .orbit-nav { position: absolute; z-index: 20; left: var(--gutter); bottom: 64px; width: min(300px, calc(100% - 2 * var(--gutter))); }
 .orbit-nav .eyebrow { margin-bottom: 10px; }
