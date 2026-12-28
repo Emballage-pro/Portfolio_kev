@@ -3,28 +3,20 @@ import { motion } from 'motion/react';
 import { Header } from '../ui/Chrome';
 import { HeroBlackHole } from '../components/HeroBlackHole';
 import { Reveal } from '../components/motion';
+import { SkillSky } from '../components/SkillSky';
 import { href } from '../router';
 import { SiteFooter } from '../ui/SiteFooter';
 import { useT, type Dict } from '../i18n';
 import portrait from '../assets/portrait.webp';
 
-/**
- * Compétences : ce que je fais, avec quoi, et où on peut le vérifier.
- * Textes dans src/i18n (home.skills.missions) ; ici, ce qui ne se traduit pas.
- */
-const MISSIONS: { id: keyof Dict['home']['skills']['missions']; command: string; tools: string[]; link: string }[] = [
-  { id: 'osint', command: 'theHarvester -d example.com -b crtsh', link: 'https://github.com/Emballage-pro/Deducto/tree/main',
-    tools: ['Shodan', 'Maltego', 'TheHarvester', 'Recon-ng', 'Google Dorking', 'DNS enumeration', 'Social Engineering'] },
-  { id: 'network', command: 'nmap -sV -p- 192.168.56.10', link: href('projects', 'scanner'),
-    tools: ['Nmap', 'Netcat', 'Wireshark', 'TCP/IP', 'Cisco Packet Tracer'] },
-  { id: 'pentest', command: 'sqlmap -u "http://lab.local/item?id=1" --dbs', link: href('ctf'),
-    tools: ['Burp Suite', 'Gobuster', 'SQLMap', 'Metasploit', 'John the Ripper', 'Hashcat'] },
-  { id: 'forensic', command: 'steghide extract -sf image.jpg', link: href('projects', 'homelab'),
-    tools: ['Exiftool', 'Steghide', 'Wireshark'] },
-  { id: 'systems', command: 'docker compose up -d', link: href('projects', 'homelab'),
-    tools: ['Windows Server', 'Active Directory', 'Docker', 'Proxmox', 'VPN'] },
-  { id: 'dev', command: 'gcc -Wall scanner.c -o scanner', link: href('projects'),
-    tools: ['Python', 'C', 'JavaScript', 'TypeScript', 'Bash/Shell', 'SQL', 'React', 'Next.js', 'Node.js', 'Express', 'Flask', 'FastAPI', 'Git', 'GitHub', 'VS Code'] },
+/** Outils par domaine ; les noms de domaine sont dans src/i18n (home.skills.toolbox). */
+const TOOLBOX: { id: keyof Dict['home']['skills']['toolbox']; tools: string[] }[] = [
+  { id: 'osint', tools: ['Shodan', 'Maltego', 'TheHarvester', 'Recon-ng', 'Google Dorking', 'DNS enumeration', 'Social Engineering'] },
+  { id: 'network', tools: ['Nmap', 'Netcat', 'Wireshark', 'TCP/IP', 'Cisco Packet Tracer'] },
+  { id: 'pentest', tools: ['Burp Suite', 'Gobuster', 'SQLMap', 'Metasploit', 'John the Ripper', 'Hashcat'] },
+  { id: 'forensic', tools: ['Exiftool', 'Steghide', 'Wireshark'] },
+  { id: 'systems', tools: ['Windows Server', 'Active Directory', 'Docker', 'ESXi', 'Proxmox', 'VPN'] },
+  { id: 'dev', tools: ['Python', 'C', 'JavaScript', 'TypeScript', 'Bash/Shell', 'SQL', 'React', 'Next.js', 'Node.js', 'Express', 'Flask', 'FastAPI', 'Git', 'GitHub', 'VS Code'] },
 ];
 /** CV au format PDF, à déposer dans public/ (ex. './cv-kevin-sabert.pdf'). null : le lien n'est pas affiché. */
 const CV_FILE: string | null = null;
@@ -116,31 +108,13 @@ export function HomePage() {
         <Reveal className="band-head">
           <p className="eyebrow">02 — {skills.eyebrow}</p>
           <h2 id="skills-title">{skills.title[0]}<em>{skills.title[1]}</em>{skills.title[2]}</h2>
+          <p className="sky-lead">{skills.lead}</p>
         </Reveal>
-        <ol className="missions">
-          {MISSIONS.map((m, i) => {
-            const text = skills.missions[m.id];
-            const external = m.link.startsWith('http');
-            return (
-              <Reveal as="li" key={m.id} className="mission">
-                <div className="mission-head">
-                  <p className="eyebrow">{`0${i + 1} · ${text.domain}`}</p>
-                  <h3>{text.title}</h3>
-                </div>
-                <div className="mission-body">
-                  <p>{text.text}</p>
-                  <p className="command"><span className="sr-only">{skills.commandLabel} : </span><span className="prompt" aria-hidden="true">$</span><code>{m.command}</code></p>
-                  <p className="mission-tools"><span className="sr-only">{skills.toolsLabel} : </span>{m.tools.join(' · ')}</p>
-                </div>
-                <a className="proof" href={m.link} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-                  <span className="eyebrow">{skills.proofLabel}</span>
-                  <strong>{text.proof} <span aria-hidden="true">{external ? '↗' : '→'}</span></strong>
-                  <span>{text.proofText}</span>
-                </a>
-              </Reveal>
-            );
-          })}
-        </ol>
+        <Reveal><SkillSky /></Reveal>
+        <Reveal className="toolbox">
+          <h3>{skills.toolsTitle}</h3>
+          <dl>{TOOLBOX.map(({ id, tools }) => <div key={id}><dt>{skills.toolbox[id]}</dt><dd>{tools.join(', ')}</dd></div>)}</dl>
+        </Reveal>
       </section>
 
       <section id="contact" className="band contact" aria-labelledby="contact-title">

@@ -1,0 +1,65 @@
+{
+ "ratings": {
+  "rapid": 1608,
+  "blitz": 1224,
+  "bullet": 950
+ },
+ "games": [
+  {
+   "url": "https://www.chess.com/game/live/191069791040",
+   "side": "white",
+   "result": "win",
+   "me": 1617,
+   "foe": 1623,
+   "speed": "rapid",
+   "date": "2026-12-28",
+   "opening": "Danish Gambit Accepted Copenhagen Defense",
+   "moves": ["e4", "e5", "d4", "exd4", "c3", "dxc3", "Bc4", "cxb2", "Bxb2", "Bb4+", "Nc3", "Nc6", "Qf3", "Ne5", "Qe2", "Nxc4", "Qxc4", "Bxc3+", "Bxc3", "f6", "Nf3", "Ne7", "e5", "fxe5", "Nxe5", "Rf8", "Qg4", "g6", "Qh4", "d6", "Ng4", "Bxg4", "Qxg4", "Nf5", "O-O", "Rf7", "Rfe1+", "Re7", "Bf6", "Qd7", "Qg5", "O-O-O", "Bxe7", "Nxe7", "Rxe7"]
+  },
+  {
+   "url": "https://www.chess.com/game/live/190994836008",
+   "side": "black",
+   "result": "win",
+   "me": 1591,
+   "foe": 1566,
+   "speed": "rapid",
+   "date": "2026-12-27",
+   "opening": "Scandinavian Defense Mieses Kotrc Main Line",
+   "moves": ["e4", "d5", "exd5", "Qxd5", "Nc3", "Qa5", "Nb5", "c6", "b4", "Qxb4", "Nc7+", "Kd8", "Nxa8", "Nf6", "Nf3", "Bg4", "Be2", "e6", "Ne5", "Bxe2", "Qxe2", "Ke8", "a4", "Bd6", "Nd3", "Qh4", "g3", "Qh3", "Bb2", "Qg2", "O-O-O", "Qd5", "Kb1", "Na6", "Nf4", "Qa5", "Qc4", "Ke7", "Rhe1", "Nd5", "Nxd5+", "cxd5", "Qb5", "Qxb5", "axb5", "Nc5", "Bxg7", "Rxa8", "Be5", "Ne4", "Bxd6+", "Kxd6", "f3", "Ng5", "f4", "Ne4", "Re3", "Rc8", "Rb3", "Rc7"]
+  },
+  {
+   "url": "https://www.chess.com/game/live/191068023508",
+   "side": "white",
+   "result": "win",
+   "me": 1599,
+   "foe": 1568,
+   "speed": "rapid",
+   "date": "2026-12-28",
+   "opening": "Modern Defense with 1 e4",
+   "moves": ["e4", "g6", "d4", "Bg7", "e5", "d6", "Nf3", "dxe5", "dxe5", "Bg4", "Qxd8+", "Kxd8", "Bf4", "Nd7", "h3", "Bxf3", "gxf3", "Nxe5", "Nc3", "Nxf3+", "Ke2", "Bxc3", "bxc3", "Nh4", "Rd1+", "Ke8", "Bxc7", "Rc8", "Be5", "f6", "Bd4", "Kf7", "Ke1", "Nf3+", "Ke2", "Nxd4+", "cxd4", "Rxc2+", "Kf3", "Rxa2", "Bc4+", "e6", "Bxa2", "Ne7", "Rhe1", "Nd5", "Rb1", "b6", "Rbc1", "f5", "Bxd5", "exd5", "Rc7+", "Kf6", "Rxa7", "Rb8", "Rxh7", "b5", "Rb1", "b4", "Rd7", "b3", "Rxd5", "b2", "Rc5", "Rb4", "d5", "Rb3+", "Kg2", "Kg5", "d6", "Rd3", "Rc6", "Rd2", "d7", "Rxd7", "Rxb2", "Rg7", "Rbb6", "Kh5", "Kg3", "Kg5", "f4+", "Kh5", "h4", "Rg8", "Rb7", "Kh6", "Kh3", "Rd8", "Rb3", "Kh5", "Rg3", "Rg8", "Rg5+", "Kh6", "h5", "Rd8", "Rcxg6+", "Kh7", "Rxf5", "Rd3+", "Rg3", "Rd4", "Rf7+", "Kh6", "Kh4", "Rd1", "Rg6#"]
+  },
+  {
+   "url": "https://www.chess.com/game/live/190449270608",
+   "side": "black",
+   "result": "win",
+   "me": 1527,
+   "foe": 1521,
+   "speed": "rapid",
+   "date": "2026-12-22",
+   "opening": "Kings Indian Defense Standard Development",
+   "moves": ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7", "e4", "d6", "Be2", "O-O", "h4", "Nbd7", "h5", "c5", "h6", "Bh8", "d5", "Ne5", "f4", "Ned7", "g4", "Qa5", "g5", "Nxe4", "Bd2", "Nxc3", "bxc3", "Bxc3", "Bxc3", "Qxc3+", "Kf1", "Nb6", "Rc1", "Qe3", "f5", "Bxf5", "Rh3"]
+  },
+  {
+   "url": "https://www.chess.com/game/live/190990333398",
+   "side": "white",
+   "result": "win",
+   "me": 1550,
+   "foe": 1543,
+   "speed": "rapid",
+   "date": "2026-12-27",
+   "opening": "Queens Pawn Opening English Defense",
+   "moves": ["e4", "b6", "d4", "e6", "c4", "Bb7", "d5", "Bc5", "Nc3", "Ne7", "Qg4", "Ng6", "Bg5", "Qc8", "h4", "h6", "Bd2", "h5", "Qg5", "Be7", "Qg3", "Na6", "Nf3", "Nc5", "b4", "Na6", "Be3", "Nxb4", "Ne5", "Nc2+", "Kd2", "Nxa1", "Nxg6", "fxg6", "Qxg6+", "Kd8", "Qxg7", "Rf8", "Rh3", "Bf6", "Qxf8#"]
+  }
+ ],
+ "updatedAt": "2026-12-28T13:37:52.518Z"
+}
