@@ -6,7 +6,22 @@
 .scroll-page { position: relative; min-height: 100vh; overflow-x: clip; }
 html:not([data-route='ctf']) .site-header { background: rgba(5, 6, 10, .94); border-bottom: 1px solid rgba(28, 34, 48, .6); padding-top: 18px; padding-bottom: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
-.brand-mark { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ivory); box-shadow: inset 0 0 0 2px var(--void), inset 0 0 0 5px var(--ivory); }
+.brand-mark { flex: none; transition: transform .6s var(--ease, cubic-bezier(.16, 1, .3, 1)); }
+.brand-mark .globe { fill: var(--ivory); }
+.brand-mark .shade { fill: #6F7A92; }
+.brand-mark .ring-back { stroke: #A87A47; stroke-width: 1.4; }
+.brand-mark .ring-gap { stroke: var(--void); stroke-width: 3.2; }
+.brand-mark .ring-front { stroke: #FFB867; stroke-width: 1.6; }
+.brand:hover .brand-mark { transform: rotate(16deg); }
+/* très petits écrans : le menu se resserre pour laisser le logo et les initiales entiers */
+@media (max-width: 374px) {
+  .brand { gap: 6px; }
+  .brand-mark { width: 24px; height: 24px; }
+  .site-header .header-end { gap: 4px; }
+  .site-header nav a { padding: 10px 9px; }
+  .site-header .lang-switch button { min-width: 26px; padding: 0 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-mark { transition: none; } .brand:hover .brand-mark { transform: none; } }
 .site-header .header-meta { opacity: 1; }
 .route-ctf .header-meta { opacity: .6; }
 

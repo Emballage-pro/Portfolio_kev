@@ -61,11 +61,24 @@ function LangSwitch() {
   );
 }
 
+/** Logo : une petite planète annelée. L'anneau passe derrière puis devant l'astre, détouré par la couleur du fond. */
+function BrandPlanet() {
+  return (
+    <svg className="brand-mark" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <path className="ring-back" transform="rotate(-24 12 12)" d="M1 12A11 3.6 0 0 1 23 12" />
+      <circle className="globe" cx="12" cy="12" r="6.4" />
+      <path className="shade" d="M16.91 7.89A6.4 6.4 0 1 1 7.31 16.35A7.9 7.9 0 0 0 16.91 7.89Z" />
+      <path className="ring-gap" transform="rotate(-24 12 12)" d="M1 12A11 3.6 0 0 0 23 12" />
+      <path className="ring-front" transform="rotate(-24 12 12)" d="M1 12A11 3.6 0 0 0 23 12" />
+    </svg>
+  );
+}
+
 export function Header({ route, meta }: { route: Route; meta?: ReactNode }) {
   const t = useT();
   return (
     <header className={`site-header route-${route}`}>
-      <a className="brand" href={href('home')}><span className="brand-mark" aria-hidden="true" />KS</a>
+      <a className="brand" href={href('home')}><BrandPlanet />KS</a>
       <span className="header-meta">{meta ?? <DepthGauge />}</span>
       <div className="header-end">
         <nav aria-label={t.nav.main}>
