@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { href, ROUTES, type Route } from '../router';
 import { LANGS, setLang, useLang, useT } from '../i18n';
 
@@ -9,26 +9,41 @@ const icons: Record<Route, ReactNode> = {
   passion: <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M7 .8 8.3 5.7 13.2 7 8.3 8.3 7 13.2 5.7 8.3.8 7 5.7 5.7Z" /></svg>,
 };
 
-/** Jauge « Profondeur » : part de la page déjà parcourue. */
+/** Jauge « Profondeur » : part de la page déjà parcourue. Écrit directement dans la page, sans re-rendu React au défilement. */
 function DepthGauge() {
   const t = useT();
-  const [p, setP] = useState(0);
+  const root = useRef<HTMLSpanElement>(null);
+  const aria = t.depth.aria;
   useEffect(() => {
-    const on = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setP(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    const el = root.current;
+    if (!el) return;
+    const [fill, tick, value] = ['.depth-fill', '.depth-tick', '.depth-value'].map((s) => el.querySelector<HTMLElement>(s)!);
+    let max = 0, raf = 0, shown = -1;
+    const draw = () => {
+      raf = 0;
+      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      fill.style.transform = `scaleX(${p})`;
+      tick.style.transform = `translateX(${p * 96}px)`;
+      const pct = Math.max(1, Math.round(p * 100));
+      if (pct === shown) return;
+      shown = pct;
+      value.textContent = `${String(pct).padStart(3, '0')} %`;
+      el.setAttribute('aria-label', `${aria} : ${pct} %`);
     };
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
-  }, []);
-  const pct = Math.max(1, Math.round(p * 100));
+    const queue = () => { raf ||= requestAnimationFrame(draw); };
+    // la hauteur de page n'est mesurée que lorsqu'elle change, jamais pendant le défilement
+    const measure = () => { max = document.documentElement.scrollHeight - window.innerHeight; queue(); };
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('scroll', queue); window.removeEventListener('resize', measure); };
+  }, [aria]);
   return (
-    <span className="depth" role="img" aria-label={`${t.depth.aria} : ${pct} %`}>
+    <span className="depth" role="img" ref={root}>
       <span className="depth-label">{t.depth.label}</span>
-      <span className="depth-track"><span className="depth-fill" style={{ transform: `scaleX(${p})` }} /><span className="depth-tick" style={{ left: `${p * 100}%` }} /></span>
-      <span className="depth-value">{String(pct).padStart(3, '0')} %</span>
+      <span className="depth-track"><span className="depth-fill" /><span className="depth-tick" /></span>
+      <span className="depth-value">001 %</span>
     </span>
   );
 }

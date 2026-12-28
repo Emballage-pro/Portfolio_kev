@@ -34,11 +34,11 @@ export function App() {
       <motion.div
         key={route}
         className="route"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, filter: 'blur(10px)', scale: 0.985 }}
-        // filter/transform retirés à la fin : sinon les éléments « fixed » (en-tête, scène) seraient piégés dans ce conteneur
-        animate={{ opacity: 1, filter: 'blur(0px)', scale: 1, transitionEnd: { filter: 'none', transform: 'none' } }}
-        exit={reduce ? { opacity: 0 } : { opacity: 0, filter: 'blur(8px)', scale: 1.01 }}
-        transition={{ duration: reduce ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+        // pas de flou plein écran (coûteux) ; transform retiré à la fin : sinon les éléments « fixed » (en-tête, scène) seraient piégés dans ce conteneur
+        animate={{ opacity: 1, y: 0, transitionEnd: { transform: 'none' } }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reduce ? 0.15 : 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <Page route={route} />
       </motion.div>

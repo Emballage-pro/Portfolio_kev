@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
+import { useIsPresent } from 'motion/react';
 import { useState } from 'react';
 import type { Platform } from '../data/platforms';
 import { useT } from '../i18n';
@@ -26,10 +27,13 @@ export function CosmicScene({ platforms, quality: initialQuality, reduced, compa
   const t = useT();
   const [quality, setQuality] = useState(initialQuality);
   const timeScale = reduced ? 0.15 : 1;
+  // dès qu'on quitte la page, la scène se fige : la page suivante s'affiche sans attendre le rendu 3D
+  const present = useIsPresent();
   const home: [number, number, number] = compact ? [0, 12, 36] : [0, 5.8, 25];
   return (
     <Canvas
       className="scene-canvas"
+      frameloop={present ? 'always' : 'never'}
       camera={{ position: home, fov: compact ? 52 : 42, near: 0.1, far: 1000 }}
       dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
       gl={{ antialias: false, powerPreference: 'high-performance' }}

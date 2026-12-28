@@ -1,61 +1,12 @@
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Header } from '../ui/Chrome';
+import { HeroBlackHole } from '../components/HeroBlackHole';
 import { Reveal } from '../components/motion';
 import { href } from '../router';
 import { SiteFooter } from '../ui/SiteFooter';
 import { useT, type Dict } from '../i18n';
 import portrait from '../assets/portrait.webp';
-
-function useNarrow() {
-  const [n, setN] = useState(() => window.innerWidth < 760);
-  useEffect(() => {
-    const on = () => setN(window.innerWidth < 760);
-    window.addEventListener('resize', on);
-    return () => window.removeEventListener('resize', on);
-  }, []);
-  return n;
-}
-
-function BlackHoleHero() {
-  const reduce = useReducedMotion();
-  // Sur mobile, le cadrage se recentre sur le trou noir (sinon il sort de l'écran).
-  const narrow = useNarrow();
-  const { scrollY } = useScroll();
-  // En défilant, l'objet s'éloigne : il rapetisse et s'estompe.
-  const scale = useTransform(scrollY, [0, 700], [1, 0.82]);
-  const opacity = useTransform(scrollY, [0, 700], [1, 0.25]);
-  return (
-    <motion.svg className="bh" viewBox={narrow ? "560 -60 800 1000" : "0 0 1440 900"} preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={reduce ? undefined : { scale, opacity }}>
-      <defs>
-        <radialGradient id="h-neb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#2A1D6B" stopOpacity="0.55" /><stop offset="0.6" stopColor="#16123A" stopOpacity="0.25" /><stop offset="1" stopColor="#05060A" stopOpacity="0" /></radialGradient>
-        <linearGradient id="h-disk" x1="0" x2="1"><stop offset="0" stopColor="#FF7A45" stopOpacity="0" /><stop offset="0.3" stopColor="#FFB867" /><stop offset="0.55" stopColor="#FFE7C2" /><stop offset="0.8" stopColor="#FFB867" /><stop offset="1" stopColor="#FF7A45" stopOpacity="0" /></linearGradient>
-        <filter id="h-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" /></filter>
-        <filter id="h-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" /></filter>
-      </defs>
-      <circle cx="960" cy="400" r="520" fill="url(#h-neb)" className="bh-neb" />
-      <g fill="none" stroke="#1C2230">
-        <ellipse cx="960" cy="400" rx="560" ry="150" />
-        <ellipse cx="960" cy="400" rx="440" ry="118" strokeDasharray="2 6" />
-        <line x1="960" y1="40" x2="960" y2="860" strokeDasharray="1 7" />
-        <line x1="300" y1="400" x2="1440" y2="400" strokeDasharray="1 7" />
-      </g>
-      <g className="bh-orbiter"><circle cx="1520" cy="400" r="3" fill="#4C7DFF" /></g>
-      <circle cx="960" cy="400" r="138" fill="none" stroke="#FFB867" strokeWidth="16" opacity="0.35" filter="url(#h-glow)" className="bh-ring" />
-      <circle cx="960" cy="400" r="128" fill="none" stroke="#FFD9A3" strokeWidth="3" opacity="0.9" filter="url(#h-soft)" />
-      <ellipse cx="960" cy="400" rx="330" ry="46" fill="none" stroke="url(#h-disk)" strokeWidth="22" opacity="0.5" filter="url(#h-glow)" className="bh-disk" />
-      <ellipse cx="960" cy="400" rx="300" ry="40" fill="none" stroke="url(#h-disk)" strokeWidth="6" />
-      <circle cx="960" cy="400" r="118" fill="#000" />
-      <path d="M 660 400 A 300 40 0 0 0 1260 400" fill="none" stroke="url(#h-disk)" strokeWidth="7" />
-      <path d="M 630 400 A 330 46 0 0 0 1290 400" fill="none" stroke="url(#h-disk)" strokeWidth="20" opacity="0.45" filter="url(#h-glow)" className="bh-disk" />
-      <g fill="#E9E6DF" className="bh-stars">
-        <circle cx="212" cy="164" r="1" /><circle cx="388" cy="96" r="0.8" /><circle cx="1312" cy="148" r="1.2" /><circle cx="1188" cy="702" r="0.9" />
-        <circle cx="702" cy="122" r="0.7" /><circle cx="1366" cy="560" r="1" /><circle cx="548" cy="640" r="0.8" /><circle cx="1040" cy="806" r="0.7" />
-      </g>
-      <g stroke="#8A93A6"><line x1="1104" y1="268" x2="1168" y2="204" /><line x1="1168" y1="204" x2="1252" y2="204" /></g>
-    </motion.svg>
-  );
-}
 
 /**
  * Compétences : ce que je fais, avec quoi, et où on peut le vérifier.
@@ -111,8 +62,7 @@ export function HomePage() {
       <Header route="home" />
 
       <section className="hero" aria-labelledby="hero-name">
-        <BlackHoleHero />
-        <p className="hero-tag">{t.tag[0]}<br />{t.tag[1]}</p>
+        <HeroBlackHole><p className="hero-tag">{t.tag[0]}<br />{t.tag[1]}</p></HeroBlackHole>
         <div className="hero-intro">
           <p className="eyebrow">{t.role}</p>
           <p>{t.intro}</p>
