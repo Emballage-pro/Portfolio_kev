@@ -206,7 +206,7 @@ export const fr = {
     openings: {
       nav: 'Ouvertures préférées',
       title: title('La partie ', 'théorique'),
-      names: ['Gambit Morra', 'Nimzo-indienne', 'Gambit Dame', 'Est-indienne', 'Ouverture italienne', 'Défense Caro-Kann'],
+      names: ['Gambit Morra', 'Nimzo-indienne', 'Gambit Dame', 'Est-indienne', 'Gambit danois', 'Défense Caro-Kann'],
     },
     quote: {
       nav: 'Citation',

@@ -196,7 +196,7 @@ export const en: Dict = {
     openings: {
       nav: 'Favorite openings',
       title: ['The ', 'theoretical', ' part'],
-      names: ['Morra Gambit', 'Nimzo-Indian Defense', "Queen's Gambit", "King's Indian Defense", 'Italian Opening', 'Caro-Kann Defense'],
+      names: ['Morra Gambit', 'Nimzo-Indian Defense', "Queen's Gambit", "King's Indian Defense", 'Danish Gambit', 'Caro-Kann Defense'],
     },
     quote: {
       nav: 'Quote',

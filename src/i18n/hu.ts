@@ -196,7 +196,7 @@ export const hu: Dict = {
     openings: {
       nav: 'Kedvenc megnyitások',
       title: ['Az ', 'elméleti', ' rész'],
-      names: ['Morra-csel', 'Nimzoindiai védelem', 'Vezércsel', 'Királyindiai védelem', 'Olasz megnyitás', 'Caro-Kann védelem'],
+      names: ['Morra-csel', 'Nimzoindiai védelem', 'Vezércsel', 'Királyindiai védelem', 'Dán gambit', 'Caro-Kann védelem'],
     },
     quote: {
       nav: 'Idézet',
